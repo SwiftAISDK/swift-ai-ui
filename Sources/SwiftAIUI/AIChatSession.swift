@@ -274,6 +274,12 @@ public final class AIChatSession: ObservableObject {
         messageID: String? = nil,
         options: AIChatSessionRequestOptions = AIChatSessionRequestOptions()
     ) -> Task<Void, Never> {
+        if let messageID, !messages.contains(where: { $0.id == messageID }) {
+            return failStart(AIError.invalidArgument(
+                argument: "messageID",
+                message: "Message '\(messageID)' was not found."
+            ), updatesStatus: false)
+        }
         clearQueueForHistoryChange()
         stop()
         isQueuePaused = false
@@ -596,10 +602,10 @@ public final class AIChatSession: ObservableObject {
         _ = settleQueue()
     }
 
-    private func failStart(_ error: Error) -> Task<Void, Never> {
+    private func failStart(_ error: Error, updatesStatus: Bool = true) -> Task<Void, Never> {
         self.error = error
         onError?(error)
-        status = .error
+        if updatesStatus { status = .error }
         return Task {}
     }
 

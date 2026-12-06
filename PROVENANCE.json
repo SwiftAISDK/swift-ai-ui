@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-ui",
-  "version": "1.3.1",
-  "releaseID": "weekly-upstream-20261122",
+  "version": "1.3.2",
+  "releaseID": "weekly-upstream-20261206",
   "source": {
-    "commit": "73e28c7d4106338c3030bc36700c5922aeb2ebd9",
-    "baseCommit": "73e28c7d4106338c3030bc36700c5922aeb2ebd9",
+    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
     "workingTree": false,
-    "inputsSHA256": "5b64cfae284ecf9a081f1c08d5b5dff83915b3c57b62669a3408e51a52961cb5"
+    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
   },
   "dependencies": [
     {
@@ -17,22 +17,22 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261122",
-      "notes": "Validate nested citation metadata for finite JSON while preserving valid nested tool, citation and text values. Reviewed npm: @ai-sdk/react 4.0.177 to 4.0.183, ai 7.0.173 to 7.0.179. Offline validation passed: node Scripts/test-packages.mjs (56 packages, 3672 owning tests and 1760 compatibility tests), generation, tooling, isolation, and version selection. See Docs/Archive/WeeklyUpstreamAudit20261122.md for retained gaps. Paid provider calls were skipped.",
-      "compatibility": "Source-compatible validation correction. Invalid nested metadata is reported at its first path."
+      "id": "weekly-upstream-20261206",
+      "notes": "Review the React-only useObject control flow and verify the existing SwiftUI edit and regenerate ordering through native queue tests. Expose the stable streaming transcription selector and streaming speech translation, preserve provider errors on empty results, add agent settings, preserve chat state on invalid regeneration and honor provider or callback-directed stream retry timing, and finalize realtime shutdown after transport closure. Upstream evidence reviewed against @ai-sdk/react 4.0.196, ai 7.1.1.",
+      "compatibility": "Correctness and wire metadata update within the existing public Swift API."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-ui",
   "upstream": [
     {
       "name": "ai",
-      "reviewedVersion": "7.0.179",
+      "reviewedVersion": "7.1.1",
       "ledgerKind": "core",
-      "evidence": "Docs/CoreV6Parity.md; 2026-11-01 delta: Docs/Archive/WeeklyUpstreamAudit20261101.json; 2026-11-08 delta: Docs/Archive/WeeklyUpstreamAudit20261108.json; 2026-11-14 delta: Docs/Archive/WeeklyUpstreamAudit20261114.json; 2026-11-15 delta: Docs/Archive/WeeklyUpstreamAudit20261115.json; 2026-11-22 delta: Docs/Archive/WeeklyUpstreamAudit20261122.json",
+      "evidence": "Docs/CoreV6Parity.md; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-WT2ad3qEQPLne/5RDE/utNMSKYUuNpnGkI46AO/6Lv+IbEJ3kRwbatLX3HNfk25Y7N8LpdqOcSnMLcdw11VyIQ==",
-      "sourceRef": "npm:ai@7.0.179",
-      "testRef": "9b8c25e582bb2ca97e459ba3f8f6b325cb9dfb22",
+      "archiveIntegrity": "sha512-P9LEBIcPs7X8ZQLoEP2wVdOP+l3tjEVn89B91W2R3XSdSpKOXhT/+Ofe+mDOIcA/D4m8aABbmDuIOqiBtBepOA==",
+      "sourceRef": "npm:ai@7.1.1",
+      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionMockModelV4",
@@ -77,22 +77,22 @@
         "VideoModelV3",
         "VideoModelV4"
       ],
-      "contractReview": "2026-11-22: reviewed the published source and declarations and the matching-release test diffs. Native evidence and explicitly retained coverage gaps are in Docs/Archive/WeeklyUpstreamAudit20261122.json."
+      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
     },
     {
       "name": "@ai-sdk/react",
-      "reviewedVersion": "4.0.183",
+      "reviewedVersion": "4.0.196",
       "ledgerKind": "core",
-      "evidence": "Docs/CoreV6Parity.md; 2026-11-01 delta: Docs/Archive/WeeklyUpstreamAudit20261101.json; 2026-11-08 delta: Docs/Archive/WeeklyUpstreamAudit20261108.json; 2026-11-14 delta: Docs/Archive/WeeklyUpstreamAudit20261114.json; 2026-11-15 delta: Docs/Archive/WeeklyUpstreamAudit20261115.json; 2026-11-22 delta: Docs/Archive/WeeklyUpstreamAudit20261122.json",
+      "evidence": "Docs/CoreV6Parity.md; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-UkAWN34h3UdrzMdd0Az2TBjtLJhU+Rgd+C4i8wNMZ+q2F+7vnDplzlAwRy1n4YcLP6ab8bVcCEuJbPE8TzNKaA==",
-      "sourceRef": "npm:@ai-sdk/react@4.0.183",
-      "testRef": "9b8c25e582bb2ca97e459ba3f8f6b325cb9dfb22",
+      "archiveIntegrity": "sha512-XJVtF5+KhwVhi2jPj53fd/TCGc2kojR3sEwN8kh3gzOucNdbwOPZ46kHlx2VCK12w//tmbZqtYbk7AoF3qEqPQ==",
+      "sourceRef": "npm:@ai-sdk/react@4.0.196",
+      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "Swift native API equivalents"
       ],
-      "contractReview": "2026-11-22: reviewed the published source and declarations and the matching-release test diffs. Native evidence and explicitly retained coverage gaps are in Docs/Archive/WeeklyUpstreamAudit20261122.json."
+      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -111,7 +111,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Porting/map.json",
-      "sha256": "0654b3e8f0bd2a5608a3485f6125f9087b5e2b04563847e0de79afe1e2ab22e7"
+      "sha256": "fb0d749544e415026233bb9dc8b8c281047e73bffbea96f64dfa42f49f9b0e88"
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/README.md",
@@ -123,7 +123,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Sources/SwiftAIUI/AIChatSession.swift",
-      "sha256": "58f86a306cafca3b529a1b0cc83033c7e150ef2cb47fb8315fa09e87d2550ed5"
+      "sha256": "f6ef032d107dc298df55cae6f204fc6f482b4950267759a8b3dad5f482d2024e"
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Sources/SwiftAIUI/AIChatTransport.swift",
@@ -155,7 +155,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Tests/SwiftAIUITests/AIChatSessionTests.swift",
-      "sha256": "bebfe4b6f06fb7b0904e8a570d43c05affb5fefb33a137eb879b545f82c5a84e"
+      "sha256": "c9b91e09951609181557388862f7abe9a95589dbbe360d5706e14b1bdd68c319"
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Tests/SwiftAIUITests/AgentUIStreamTests.swift",

@@ -183,6 +183,55 @@ import Testing
 }
 
 @MainActor
+@Test func aiChatSessionKeepsTheReadyStatusWhenTheRegenerationTargetIsMissing() async throws {
+    let transport = RecordingChatTransport()
+    let original = AIUIMessage.user("hi", id: "u1")
+    let session = AIChatSession(chatID: "chat", transport: transport, messages: [original])
+
+    await session.regenerate(messageID: "missing-message").value
+    #expect(session.status == .ready)
+    #expect(session.messages == [original])
+    #expect(session.error as? AIError == .invalidArgument(
+        argument: "messageID", message: "Message 'missing-message' was not found."
+    ))
+    #expect(transport.sendRequests.isEmpty)
+}
+
+@MainActor
+@Test(arguments: [false, true])
+func aiChatSessionSubmitsRegenerationSynchronouslyAndGuardsOneRequest(_ queue: Bool) async throws {
+    let transport = RecordingChatTransport()
+    let session = AIChatSession(
+        chatID: "chat", transport: transport, messages: [.user("hi", id: "u1")],
+        experimentalQueue: queue
+    )
+
+    func answerIfReady() -> Task<Void, Never>? {
+        guard session.status == .ready, session.messages.last?.role == .user else { return nil }
+        return session.regenerate(messageID: "u1")
+    }
+
+    let regeneration = try #require(answerIfReady())
+    #expect(session.status == .submitted)
+    #expect(answerIfReady() == nil)
+    await regeneration.value
+    #expect(session.status == .ready)
+    #expect(transport.sendRequests.count == 1)
+}
+
+@MainActor
+@Test func aiChatSessionSubmitsReplacementPartsSynchronously() async throws {
+    let transport = RecordingChatTransport()
+    let session = AIChatSession(chatID: "chat-replace", transport: transport, messages: [.user("hi", id: "u1")])
+    let replacement = session.sendMessage(.user("updated", id: "u1"), replacingMessageID: "u1")
+    #expect(session.status == .submitted)
+    await replacement.value
+    #expect(session.status == .ready)
+    #expect(transport.sendRequests.count == 1)
+    #expect(transport.sendRequests.first?.messages.first?.text == "updated")
+}
+
+@MainActor
 @Test func aiChatSessionResumeKeepsReadyWhenNoStreamExistsAndConsumesReconnectStream() async throws {
     let transport = RecordingChatTransport(reconnects: [nil, "resumed-message"])
     let events = RecordingSessionEvents()

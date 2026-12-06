@@ -82,6 +82,7 @@
         "packages/ai/src/generate-text/stop-condition.test.ts",
         "packages/ai/src/generate-text/stream-language-model-call.test.ts",
         "packages/ai/src/generate-text/stream-provider-error.integration.test.ts",
+        "packages/ai/src/generate-text/stream-text-steering-interrupt.test.ts",
         "packages/ai/src/generate-text/stream-text-timeout.test.ts",
         "packages/ai/src/generate-text/stream-text-with-minimal-retention.test.ts",
         "packages/ai/src/generate-text/stream-text.test.ts",
