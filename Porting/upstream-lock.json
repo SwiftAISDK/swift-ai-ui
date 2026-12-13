@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "ai",
-      "reviewedVersion": "7.1.1",
+      "reviewedVersion": "7.1.5",
       "ledgerKind": "core",
-      "evidence": "Docs/CoreV6Parity.md; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
+      "evidence": "Packages/swift-ai-core/Porting/upstream-tests-ai.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-P9LEBIcPs7X8ZQLoEP2wVdOP+l3tjEVn89B91W2R3XSdSpKOXhT/+Ofe+mDOIcA/D4m8aABbmDuIOqiBtBepOA==",
-      "sourceRef": "npm:ai@7.1.1",
-      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
+      "archiveIntegrity": "sha512-6d/PNtC8xld2BgqLedvrjTfGuR3i8Blw3kWFdQzUb2cvYBgtujIqrE5qMG1uHdMZfLkUipUBHmGYdNLO4gKWyg==",
+      "sourceRef": "npm:ai@7.1.5",
+      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionMockModelV4",
@@ -54,22 +54,22 @@
         "VideoModelV3",
         "VideoModelV4"
       ],
-      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
+      "contractReview": "Port message summaries, exchange grouping and bounded selection, history validation, tool output rewriting and usage accumulation. Share the request retry budget across setup and retryable pre-output errors. Check OpenAI accepted SSE and custom provider lookup. Browser WebSocket chat envelope validation, Firefox Fetch reconnect and Node integrations are outside existing Swift adapters."
     },
     {
       "name": "@ai-sdk/react",
-      "reviewedVersion": "4.0.196",
+      "reviewedVersion": "4.0.201",
       "ledgerKind": "core",
-      "evidence": "Docs/CoreV6Parity.md; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
+      "evidence": "Docs/CoreV6Parity.md; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-XJVtF5+KhwVhi2jPj53fd/TCGc2kojR3sEwN8kh3gzOucNdbwOPZ46kHlx2VCK12w//tmbZqtYbk7AoF3qEqPQ==",
-      "sourceRef": "npm:@ai-sdk/react@4.0.196",
-      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
+      "archiveIntegrity": "sha512-z/bemkwGxf0ijLBDpMHPINUDRLUxHttJhThp/V1FQ/BwlhAIHkEMC0XAVyi6ekyEkX0ehUV+8qmcH2w3CpTu7A==",
+      "sourceRef": "npm:@ai-sdk/react@4.0.201",
+      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "Swift native API equivalents"
       ],
-      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
+      "contractReview": "Published JavaScript is identical after normalizing the package version. React metadata casts and MCP app renderer type defaults have no native effect."
     }
   ]
 }

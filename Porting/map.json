@@ -34,6 +34,7 @@
       "tests": [
         "packages/ai/internal/index.test.ts",
         "packages/ai/src/agent/create-agent-ui-stream-response.test.ts",
+        "packages/ai/src/agent/create-agent-ui-stream.test-d.ts",
         "packages/ai/src/agent/create-agent-ui-stream.test.ts",
         "packages/ai/src/agent/default-stop-condition.test.ts",
         "packages/ai/src/agent/pipe-agent-ui-stream-to-response.test.ts",
@@ -176,7 +177,9 @@
         "packages/ai/src/ui-message-stream/to-ui-message-stream.test.ts",
         "packages/ai/src/ui-message-stream/ui-message-chunks.test.ts",
         "packages/ai/src/ui-message-stream/ui-message-stream-cancellation.node.test.ts",
+        "packages/ai/src/ui-message-stream/ui-message-stream-writer.test-d.ts",
         "packages/ai/src/ui/call-completion-api.test.ts",
+        "packages/ai/src/ui/chat.test-d.ts",
         "packages/ai/src/ui/chat.test.ts",
         "packages/ai/src/ui/convert-file-list-to-file-ui-parts.test.ts",
         "packages/ai/src/ui/convert-to-model-messages.test.ts",
@@ -187,8 +190,12 @@
         "packages/ai/src/ui/process-text-stream.test.ts",
         "packages/ai/src/ui/process-ui-message-stream.test.ts",
         "packages/ai/src/ui/transform-text-to-ui-message-stream.test.ts",
+        "packages/ai/src/ui/ui-errors.test-d.ts",
+        "packages/ai/src/ui/ui-messages.test-d.ts",
         "packages/ai/src/ui/ui-messages.test.ts",
+        "packages/ai/src/ui/validate-ui-messages.test-d.ts",
         "packages/ai/src/ui/validate-ui-messages.test.ts",
+        "packages/ai/src/ui/websocket-chat-transport.test-d.ts",
         "packages/ai/src/ui/websocket-chat-transport.test.ts",
         "packages/ai/src/upload-file/upload-file.test.ts",
         "packages/ai/src/upload-skill/upload-skill.test.ts",
@@ -231,7 +238,8 @@
       "Sources/SwiftAIUI/AIUIMessageStreamReducer.swift",
       "Sources/SwiftAIUI/AIUIMessageValidation.swift",
       "Sources/SwiftAIUI/CoreUIMessages.swift",
-      "Sources/SwiftAIUI/Errors.swift"
+      "Sources/SwiftAIUI/Errors.swift",
+      "Sources/SwiftAIUI/PlainTextUIStream.swift"
     ],
     "tests": [
       "Tests/SwiftAIUITests/AIChatSessionTests.swift",
@@ -241,6 +249,7 @@
       "Tests/SwiftAIUITests/AiUIParity20261116Tests.swift",
       "Tests/SwiftAIUITests/AiValidateUIMessagesUpstreamTests.swift",
       "Tests/SwiftAIUITests/FixtureDownloadTransport.swift",
+      "Tests/SwiftAIUITests/PlainTextUIStreamTests.swift",
       "Tests/SwiftAIUITests/TestSupport.swift",
       "Tests/SwiftAIUITests/UIContractTests.swift",
       "Tests/SwiftAIUITests/Weekly20261108UISteeringTests.swift",
