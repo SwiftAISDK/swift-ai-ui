@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0
+## 1.5.0
 
-- Adapt an asynchronous plain text stream to a single native UI message text part.
-  Compatibility: The adapter works with existing native message stream consumers and requires swift-ai-core 1.3.0 or later.
+- Add realtime transcript reduction and provider-owned media sessions with bounded setup and cleanup.
+  Compatibility: Requires SwiftAI core 2.0.0 for a compatible dependency graph.

@@ -197,9 +197,40 @@ private func convertToModelMessage(
 }
 
 private func splitAssistantResponseMessages(_ message: AIMessage) -> [AIMessage] {
-    guard message.role == .assistant else {
-        return [message]
+    guard message.role == .assistant else { return [message] }
+
+    // Native history stores running acknowledgements and late outputs as
+    // separate typed results. Keep acknowledgements beside the original calls.
+    var pending = Set<String>()
+    var block = message
+    block.content = []
+    var messages: [AIMessage] = []
+    var hasRunningResults = false
+    for part in message.content {
+        if case .toolResult(let result) = part,
+           result.providerMetadata.values.contains(where: { $0["status"] == "running" }) {
+            guard pending.insert(result.toolCallID).inserted else { continue }
+            hasRunningResults = true
+        } else if hasRunningResults {
+            let endsBlock: Bool
+            if case .toolResult(let result) = part { endsBlock = pending.contains(result.toolCallID) }
+            else { endsBlock = true }
+            if endsBlock {
+                messages += splitAssistantBlock(block)
+                block.content = []
+                hasRunningResults = false
+            }
+        }
+        if case .toolResult(let result) = part, !hasRunningResults {
+            pending.remove(result.toolCallID)
+        }
+        block.content.append(part)
     }
+    messages += splitAssistantBlock(block)
+    return messages
+}
+
+private func splitAssistantBlock(_ message: AIMessage) -> [AIMessage] {
 
     var assistantParts: [AIContentPart] = []
     var toolParts: [AIContentPart] = []

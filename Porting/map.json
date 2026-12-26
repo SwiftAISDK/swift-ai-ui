@@ -239,7 +239,9 @@
       "Sources/SwiftAIUI/AIUIMessageValidation.swift",
       "Sources/SwiftAIUI/CoreUIMessages.swift",
       "Sources/SwiftAIUI/Errors.swift",
-      "Sources/SwiftAIUI/PlainTextUIStream.swift"
+      "Sources/SwiftAIUI/PlainTextUIStream.swift",
+      "Sources/SwiftAIUI/AIRealtimeEventReducer.swift",
+      "Sources/SwiftAIUI/AIRealtimeProviderSession.swift"
     ],
     "tests": [
       "Tests/SwiftAIUITests/AIChatSessionTests.swift",
@@ -256,7 +258,10 @@
       "Tests/SwiftAIUITests/Weekly20261114QueueTests.swift",
       "Tests/SwiftAIUITests/Weekly20261114ValidationAndErrorTests.swift",
       "Tests/SwiftAIUITests/Weekly20261115ValidationTests.swift",
-      "Tests/SwiftAIUITests/WeeklyUI20261011Tests.swift"
+      "Tests/SwiftAIUITests/WeeklyUI20261011Tests.swift",
+      "Tests/SwiftAIUITests/RealtimeEventReducerReleaseTests.swift",
+      "Tests/SwiftAIUITests/RealtimeProviderTransportReleaseTests.swift",
+      "Tests/SwiftAIUITests/StreamReplayReleaseTests.swift"
     ],
     "resources": []
   },
@@ -270,7 +275,7 @@
       "reason": "2026-11-15: reviewed ai 7.0.172 -> 7.0.173 with integrity-verified archives and exact matching-release tests. Source, declarations, changed scenarios and explicit remaining gaps are recorded in Docs/WeeklyUpstreamAudit20261115.json; no full-package or paid/live-service parity claim."
     }
   ],
-  "reviewNote": "2026-11-08: exact release-matched published source, declarations and changed tests reviewed for assigned packages. Native delta and test dispositions: Docs/WeeklyUpstreamAudit20261108.json. Existing broader product gaps remain; module ownership is exact and delta review is not full-package parity. 2026-11-14: native message queue, bounded first-invalid/finite-metadata validation and explicit tool error presentation; exact react and ai UI dispositions in WeeklyUpstreamAudit20261114.",
+  "reviewNote": "2026-11-08: exact release-matched published source, declarations and changed tests reviewed for assigned packages. Native delta and test dispositions: Docs/WeeklyUpstreamAudit20261108.json. Existing broader product gaps remain; module ownership is exact and delta review is not full-package parity. 2026-11-14: native message queue, bounded first-invalid/finite-metadata validation and explicit tool error presentation; exact react and ai UI dispositions in WeeklyUpstreamAudit20261114. Review MCP App Frame hydration, iframe navigation and postMessage changes. The React component and browser lifecycle are specific to JavaScript. SwiftAIUI exposes native MCP app metadata and resources.",
   "canonicalOnlyReferences": [],
   "canonicalDirectory": "Packages/swift-ai-ui"
 }

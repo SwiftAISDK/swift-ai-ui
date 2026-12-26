@@ -67,6 +67,7 @@ private actor AIUIMessageStreamLifecycleState {
 public struct AIUIMessageStreamReducer: Sendable {
     public private(set) var message: AIUIMessage
     public var errorOptions = AIUIMessageErrorOptions()
+    private var stepStart: AIUIMessage
     private var didRedactToolError = false
     private var didWarnAboutRedactedHistory = false
 
@@ -80,6 +81,7 @@ public struct AIUIMessageStreamReducer: Sendable {
 
     public init(message: AIUIMessage = .assistant()) {
         self.message = message
+        stepStart = message
         for (index, part) in message.parts.enumerated() {
             switch part {
             case let .text(text) where text.state == .streaming:
@@ -117,6 +119,10 @@ public struct AIUIMessageStreamReducer: Sendable {
             }
         }
         switch part {
+        case .resetStep:
+            let options = errorOptions
+            self = Self(message: stepStart)
+            errorOptions = options
         case .ping, .requestMetadata:
             break
         case let .steeringMessage(id, userMessage, _):
@@ -169,6 +175,8 @@ public struct AIUIMessageStreamReducer: Sendable {
         case let .toolCall(call):
             upsertToolCall(call)
         case let .toolResult(result):
+            if result.providerMetadata.values.contains(where: { $0["status"] == "running" }),
+               message.parts.contains(.toolResult(result)) { break }
             if result.isError, !result.providerExecuted, errorOptions.shouldRedactToolErrors {
                 var redacted = result
                 let original = result.modelOutput?["value"]?.stringValue
@@ -180,6 +188,9 @@ public struct AIUIMessageStreamReducer: Sendable {
                 message.parts.append(.toolResult(redacted))
                 didRedactToolError = true
             } else { message.parts.append(.toolResult(result)) }
+            if result.providerMetadata.values.contains(where: { $0["status"] == "running" }) {
+                stepStart = message
+            }
         case let .toolApprovalRequest(request):
             message.parts.append(.toolApprovalRequest(request))
         case let .toolApprovalResponse(response):
@@ -204,8 +215,10 @@ public struct AIUIMessageStreamReducer: Sendable {
             else { message.parts.append(.error(message: errorMessage, rawValue: rawValue)) }
         case let .finish(reason, usage):
             recordFinish(reason: reason, usage: usage, providerMetadata: [:])
+            stepStart = message
         case let .finishMetadata(reason, usage, providerMetadata):
             recordFinish(reason: reason, usage: usage, providerMetadata: providerMetadata)
+            stepStart = message
         }
     }
 

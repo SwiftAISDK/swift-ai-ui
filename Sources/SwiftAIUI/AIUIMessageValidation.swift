@@ -498,7 +498,11 @@ private func firstUIJSONIssue(_ part: AIUIMessagePart, path: String) -> AIUIMess
     case let .toolCall(value):
         values.append(("\(path).toolCall.providerMetadata", .object(value.providerMetadata)))
         if let metadata = value.toolMetadata { values.append(("\(path).toolCall.toolMetadata", .object(metadata))) }
-    case let .toolResult(value): values.append(("\(path).toolResult.providerMetadata", .object(value.providerMetadata)))
+    case let .toolResult(value):
+        values.append(("\(path).toolResult.providerMetadata", .object(value.providerMetadata)))
+        if value.providerMetadata.values.contains(where: { $0["status"] == "running" }) {
+            values.append(("\(path).toolResult.result", value.result))
+        }
     case let .toolApprovalRequest(value): values.append(("\(path).toolApprovalRequest.providerMetadata", .object(value.providerMetadata)))
     case let .toolApprovalResponse(value): values.append(("\(path).toolApprovalResponse.providerMetadata", .object(value.providerMetadata)))
     case let .custom(_, providerMetadata): values.append(("\(path).custom.providerMetadata", .object(providerMetadata)))

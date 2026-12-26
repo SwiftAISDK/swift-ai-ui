@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-ui",
-  "version": "1.4.0",
-  "releaseID": "weekly-upstream-20261213",
+  "version": "1.5.0",
+  "releaseID": "weekly-upstream-20261226",
   "source": {
-    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
-    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "commit": "de4bb67254b318779294899983b4e5a98763f260",
+    "baseCommit": "de4bb67254b318779294899983b4e5a98763f260",
     "workingTree": false,
-    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
+    "inputsSHA256": "424cac97e85355c293be45c1bcdd3ef6a08b370de9a384694957c29e7a03ae53"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.3.0"
+      "from": "2.0.0"
     }
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261213",
-      "notes": "Adapt an asynchronous plain text stream to a single native UI message text part.",
-      "compatibility": "The adapter works with existing native message stream consumers and requires swift-ai-core 1.3.0 or later."
+      "id": "weekly-upstream-20261226",
+      "notes": "Add realtime transcript reduction and provider-owned media sessions with bounded setup and cleanup.",
+      "compatibility": "Requires SwiftAI core 2.0.0 for a compatible dependency graph."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-ui",
   "upstream": [
     {
       "name": "ai",
-      "reviewedVersion": "7.1.5",
+      "reviewedVersion": "7.1.20",
       "ledgerKind": "core",
-      "evidence": "Packages/swift-ai-core/Porting/upstream-tests-ai.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-core/Porting/map.json and the package test suite. Matching-release comparison for 7.1.5 to 7.1.20.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-6d/PNtC8xld2BgqLedvrjTfGuR3i8Blw3kWFdQzUb2cvYBgtujIqrE5qMG1uHdMZfLkUipUBHmGYdNLO4gKWyg==",
-      "sourceRef": "npm:ai@7.1.5",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-G9WB3ySgM3Bz+0YsHcupuokODZAZucSgMZFXwa7GV8MjxD0njAM6lTabQ7n1K8YMpzTmvNUJtJ1Jgw0T6yIZsg==",
+      "sourceRef": "npm:ai@7.1.20",
+      "testRef": "f4c3032cce263d949347549d5e4d0404d63e91c5",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionMockModelV4",
@@ -77,22 +77,22 @@
         "VideoModelV3",
         "VideoModelV4"
       ],
-      "contractReview": "Port message summaries, exchange grouping and bounded selection, history validation, tool output rewriting and usage accumulation. Share the request retry budget across setup and retryable pre-output errors. Check OpenAI accepted SSE and custom provider lookup. Browser WebSocket chat envelope validation, Firefox Fetch reconnect and Node integrations are outside existing Swift adapters."
+      "contractReview": "Direct realtime server connections, ordered commands and finalization, streaming text replay, tool approval cancellation, background execution, array retries, tagged values and typed UI history. Browser capture and TypeScript declaration checks are platform-specific."
     },
     {
       "name": "@ai-sdk/react",
-      "reviewedVersion": "4.0.201",
+      "reviewedVersion": "4.0.216",
       "ledgerKind": "core",
-      "evidence": "Docs/CoreV6Parity.md; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Docs/CoreV6Parity.md. Matching-release comparison for 4.0.201 to 4.0.216.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-z/bemkwGxf0ijLBDpMHPINUDRLUxHttJhThp/V1FQ/BwlhAIHkEMC0XAVyi6ekyEkX0ehUV+8qmcH2w3CpTu7A==",
-      "sourceRef": "npm:@ai-sdk/react@4.0.201",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-cQmRSFj0qxIBXdH+DZaI73leBjcFVbeP/lvJAMnLcGTswqmalLqQpHgaCX3N50fq0wclcKd6m8IhPp2ro5ODzQ==",
+      "sourceRef": "npm:@ai-sdk/react@4.0.216",
+      "testRef": "f4c3032cce263d949347549d5e4d0404d63e91c5",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "Swift native API equivalents"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. React metadata casts and MCP app renderer type defaults have no native effect."
+      "contractReview": "Review MCP App Frame hydration, iframe navigation and postMessage changes. The React component and browser lifecycle are specific to JavaScript. SwiftAIUI exposes native MCP app metadata and resources."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -111,7 +111,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Porting/map.json",
-      "sha256": "12e88e73d7f554523c650e9c01785a06960a9841a36e457fbe2dccaf216e3396"
+      "sha256": "7db331c541db3c47ecf0719b64b2716f07a853aaf4fdb850f0e7908576fdf3f8"
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/README.md",
@@ -130,8 +130,16 @@
       "sha256": "ba54e6b985020ed6c922e0e5a2c659aa9bb2ae138b2144b322d7a7bc578d0dc5"
     },
     {
+      "canonicalPath": "Packages/swift-ai-ui/Sources/SwiftAIUI/AIRealtimeEventReducer.swift",
+      "sha256": "573a62b11beab09f62d0c16233df1130286ee8912c0135f05982e920f0ebd8af"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-ui/Sources/SwiftAIUI/AIRealtimeProviderSession.swift",
+      "sha256": "a01479fa8577873d5ded402b8a749e00799513d57af9cc5b102f50218193fa12"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageConversion.swift",
-      "sha256": "2173fa308b73cd7e32cb5c4c0619a0f040e6633663d67d54b9f67df180121a4a"
+      "sha256": "83d484f3afb0fab4c5ee5a6c4405323266da4919ab818d95ccf38bc8af9b8172"
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageErrorOptions.swift",
@@ -139,11 +147,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageStreamReducer.swift",
-      "sha256": "c0543e5aa8abd348db4faf9a4c839c9beab6d4ccc11458d81acb338814a738ae"
+      "sha256": "951e9dd7ef994e42ac5dfe42b129a09ad6c22b62bac6c4b9e66de3e24f1cd9fa"
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift",
-      "sha256": "4306eefd0c0066ad0d63be7383a2b0fa3d2cf1491e7b6276d465e2bc54476b91"
+      "sha256": "e55ed090224307b2463f37232e1ded0f95d3a43c97f1dfa0dbfff05da3d4c452"
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Sources/SwiftAIUI/CoreUIMessages.swift",
@@ -188,6 +196,18 @@
     {
       "canonicalPath": "Packages/swift-ai-ui/Tests/SwiftAIUITests/PlainTextUIStreamTests.swift",
       "sha256": "bf90d7804df81bf990d4396631ee08c7659f9535bdd284f61bde28f8752b7c32"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-ui/Tests/SwiftAIUITests/RealtimeEventReducerReleaseTests.swift",
+      "sha256": "3f7755cda7ae77282cc119effc0ef91286435c6d2f5b22f7740375b7a6a9884c"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-ui/Tests/SwiftAIUITests/RealtimeProviderTransportReleaseTests.swift",
+      "sha256": "91b94bbe0604bef5e433f6c812caec8331ad699699497998c790d30716501f0c"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-ui/Tests/SwiftAIUITests/StreamReplayReleaseTests.swift",
+      "sha256": "c4a90099061cad5861eca762b82a7a734954659f6290f9eb9ec67ba15f9fadd4"
     },
     {
       "canonicalPath": "Packages/swift-ai-ui/Tests/SwiftAIUITests/TestSupport.swift",

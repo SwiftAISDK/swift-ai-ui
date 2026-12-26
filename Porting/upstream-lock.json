@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "ai",
-      "reviewedVersion": "7.1.5",
+      "reviewedVersion": "7.1.20",
       "ledgerKind": "core",
-      "evidence": "Packages/swift-ai-core/Porting/upstream-tests-ai.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-core/Porting/map.json and the package test suite. Matching-release comparison for 7.1.5 to 7.1.20.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-6d/PNtC8xld2BgqLedvrjTfGuR3i8Blw3kWFdQzUb2cvYBgtujIqrE5qMG1uHdMZfLkUipUBHmGYdNLO4gKWyg==",
-      "sourceRef": "npm:ai@7.1.5",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-G9WB3ySgM3Bz+0YsHcupuokODZAZucSgMZFXwa7GV8MjxD0njAM6lTabQ7n1K8YMpzTmvNUJtJ1Jgw0T6yIZsg==",
+      "sourceRef": "npm:ai@7.1.20",
+      "testRef": "f4c3032cce263d949347549d5e4d0404d63e91c5",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionMockModelV4",
@@ -54,22 +54,22 @@
         "VideoModelV3",
         "VideoModelV4"
       ],
-      "contractReview": "Port message summaries, exchange grouping and bounded selection, history validation, tool output rewriting and usage accumulation. Share the request retry budget across setup and retryable pre-output errors. Check OpenAI accepted SSE and custom provider lookup. Browser WebSocket chat envelope validation, Firefox Fetch reconnect and Node integrations are outside existing Swift adapters."
+      "contractReview": "Direct realtime server connections, ordered commands and finalization, streaming text replay, tool approval cancellation, background execution, array retries, tagged values and typed UI history. Browser capture and TypeScript declaration checks are platform-specific."
     },
     {
       "name": "@ai-sdk/react",
-      "reviewedVersion": "4.0.201",
+      "reviewedVersion": "4.0.216",
       "ledgerKind": "core",
-      "evidence": "Docs/CoreV6Parity.md; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Docs/CoreV6Parity.md. Matching-release comparison for 4.0.201 to 4.0.216.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-z/bemkwGxf0ijLBDpMHPINUDRLUxHttJhThp/V1FQ/BwlhAIHkEMC0XAVyi6ekyEkX0ehUV+8qmcH2w3CpTu7A==",
-      "sourceRef": "npm:@ai-sdk/react@4.0.201",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-cQmRSFj0qxIBXdH+DZaI73leBjcFVbeP/lvJAMnLcGTswqmalLqQpHgaCX3N50fq0wclcKd6m8IhPp2ro5ODzQ==",
+      "sourceRef": "npm:@ai-sdk/react@4.0.216",
+      "testRef": "f4c3032cce263d949347549d5e4d0404d63e91c5",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "Swift native API equivalents"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. React metadata casts and MCP app renderer type defaults have no native effect."
+      "contractReview": "Review MCP App Frame hydration, iframe navigation and postMessage changes. The React component and browser lifecycle are specific to JavaScript. SwiftAIUI exposes native MCP app metadata and resources."
     }
   ]
 }
